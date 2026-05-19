@@ -1,0 +1,2846 @@
+<!DOCTYPE html>
+<html lang="fi" data-lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ompelimo CHARLie — Kilpapuvut ja mittatilausvaatteet Turku</title>
+  <meta name="description" content="Ompelimo CHARLie valmistaa kilpa-asuja taitoluistelijoille ja voimistelijoille sekä mittatilausvaatteita Turussa. Yli 20 vuoden kokemus, käsin tehty, sydämellä." />
+  <meta property="og:title" content="Ompelimo CHARLie — Kilpapuvut ja mittatilausvaatteet" />
+  <meta property="og:description" content="Turkulainen ompelimo, joka valmistaa kilpa-asuja taitoluistelijoille ja voimistelijoille sekä mittatilausvaatteita yli 20 vuoden kokemuksella." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fi_FI" />
+  <meta property="og:site_name" content="Ompelimo CHARLie" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES
+    ============================================================ */
+    :root {
+      --bg:        oklch(98.5% 0.007 70);
+      --bg-dark:   oklch(14% 0.008 55);
+      --surface:   oklch(94% 0.010 70);
+      --surface2:  oklch(91% 0.014 70);
+      --text:      oklch(17% 0.008 55);
+      --muted:     oklch(52% 0.010 55);
+      --accent:    oklch(37% 0.12 15);
+      --accent-h:  oklch(30% 0.14 15);
+      --gold:      oklch(68% 0.11 75);
+      --border:    oklch(88% 0.010 70);
+      --border-d:  oklch(100% 0 0 / 0.08);
+
+      --ease-out:    cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+      --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 400;
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ============================================================
+       FILM GRAIN
+    ============================================================ */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size: 256px 256px;
+    }
+
+    /* ============================================================
+       LAYOUT UTILITIES
+    ============================================================ */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .section-label {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-label.gold {
+      color: var(--gold);
+    }
+
+    /* ============================================================
+       LANGUAGE TOGGLE
+    ============================================================ */
+    [data-lang="fi"] .en { display: none !important; }
+    [data-lang="en"] .fi { display: none !important; }
+
+    /* ============================================================
+       SCROLL REVEAL
+    ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      filter: blur(4px);
+      transition:
+        opacity 700ms var(--ease-out),
+        transform 700ms var(--ease-out),
+        filter 700ms var(--ease-out);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    .reveal-d1 { transition-delay: 0ms; }
+    .reveal-d2 { transition-delay: 80ms; }
+    .reveal-d3 { transition-delay: 160ms; }
+    .reveal-d4 { transition-delay: 240ms; }
+    .reveal-d5 { transition-delay: 320ms; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        transition: opacity 300ms;
+        transform: none;
+        filter: none;
+      }
+      * {
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    /* ============================================================
+       DOUBLE-BEZEL CARDS
+    ============================================================ */
+    .card-shell {
+      background: oklch(100% 0 0 / 0.6);
+      border: 1px solid var(--border);
+      border-radius: 2rem;
+      padding: 0.375rem;
+    }
+
+    .card-core {
+      background: var(--bg);
+      box-shadow: inset 0 1px 1px oklch(100% 0 0 / 0.8);
+      border-radius: calc(2rem - 0.375rem);
+      overflow: hidden;
+    }
+
+    .card-shell.dark {
+      background: oklch(100% 0 0 / 0.04);
+      border: 1px solid var(--border-d);
+    }
+
+    .card-shell.dark .card-core {
+      background: oklch(18% 0.008 55);
+      box-shadow: inset 0 1px 1px oklch(100% 0 0 / 0.06);
+    }
+
+    .card-shell.accent-card {
+      background: oklch(100% 0 0 / 0.04);
+      border: 1px solid oklch(37% 0.12 15 / 0.4);
+    }
+
+    .card-shell.accent-card .card-core {
+      background: oklch(37% 0.12 15);
+      box-shadow: inset 0 1px 1px oklch(100% 0 0 / 0.06);
+    }
+
+    /* ============================================================
+       BUTTONS
+    ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+      font-size: 0.875rem;
+      letter-spacing: 0.03em;
+      border-radius: 9999px;
+      padding: 0.875rem 2rem;
+      border: none;
+      cursor: pointer;
+      transition:
+        background-color 300ms var(--ease-out),
+        transform 160ms var(--ease-out),
+        opacity 300ms var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: oklch(98.5% 0.007 70);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-h);
+    }
+
+    .btn-primary .btn-icon {
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 50%;
+      background: oklch(100% 0 0 / 0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 300ms var(--ease-out);
+      font-size: 0.875rem;
+      flex-shrink: 0;
+    }
+
+    .btn-primary:hover .btn-icon {
+      transform: translate(2px, -1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: oklch(98.5% 0.007 70);
+      border: 1px solid oklch(100% 0 0 / 0.35);
+    }
+
+    .btn-ghost:hover {
+      background: oklch(100% 0 0 / 0.08);
+      border-color: oklch(100% 0 0 / 0.55);
+    }
+
+    .btn-nav {
+      background: var(--accent);
+      color: oklch(98.5% 0.007 70);
+      padding: 0.5rem 1.25rem;
+      font-size: 0.8rem;
+    }
+
+    .btn-nav:hover {
+      background: var(--accent-h);
+    }
+
+    /* ============================================================
+       FLOATING PILL NAV
+    ============================================================ */
+    .nav {
+      position: fixed;
+      top: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: calc(100vw - 2rem);
+      z-index: 1000;
+      background: oklch(14% 0.008 55 / 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid oklch(100% 0 0 / 0.1);
+      border-radius: 9999px;
+      padding: 0.5rem 0.75rem;
+      transition:
+        background-color 400ms var(--ease-out),
+        backdrop-filter 400ms var(--ease-out);
+    }
+
+    .nav.scrolled {
+      background: oklch(14% 0.008 55 / 0.95);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      margin-right: 0.75rem;
+      text-decoration: none;
+    }
+
+    .logo-sub {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 400;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      opacity: 0.8;
+    }
+
+    .logo-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-style: italic;
+      font-size: 1.5rem;
+      color: oklch(98.5% 0.007 70);
+      line-height: 1.1;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.125rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 400;
+      font-size: 0.8rem;
+      color: oklch(100% 0 0 / 0.65);
+      padding: 0.4rem 0.75rem;
+      border-radius: 9999px;
+      transition: color 250ms var(--ease-out), background-color 250ms var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: oklch(100% 0 0 / 1);
+      background: oklch(100% 0 0 / 0.08);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-left: 0.75rem;
+    }
+
+    .lang-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.125rem;
+    }
+
+    .lang-btn {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+      font-size: 0.7rem;
+      color: oklch(100% 0 0 / 0.45);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.3rem 0.5rem;
+      border-radius: 9999px;
+      transition: color 250ms var(--ease-out), background-color 250ms var(--ease-out);
+    }
+
+    .lang-btn:hover {
+      color: oklch(100% 0 0 / 0.8);
+      background: oklch(100% 0 0 / 0.06);
+    }
+
+    .lang-btn.active {
+      color: var(--gold);
+    }
+
+    .nav-divider {
+      width: 1px;
+      height: 1rem;
+      background: oklch(100% 0 0 / 0.15);
+    }
+
+    /* Hamburger button */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 2rem;
+      height: 2rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      position: relative;
+      padding: 0;
+    }
+
+    .hamburger-bar {
+      display: block;
+      width: 1.25rem;
+      height: 1.5px;
+      background: oklch(100% 0 0 / 0.8);
+      border-radius: 9999px;
+      position: absolute;
+      transition: transform 300ms var(--ease-out), opacity 300ms var(--ease-out);
+    }
+
+    .hamburger-bar:nth-child(1) { transform: translateY(-5px); }
+    .hamburger-bar:nth-child(2) { transform: translateY(0); }
+    .hamburger-bar:nth-child(3) { transform: translateY(5px); }
+
+    body.menu-open .hamburger-bar:nth-child(1) { transform: translateY(0) rotate(45deg); }
+    body.menu-open .hamburger-bar:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    body.menu-open .hamburger-bar:nth-child(3) { transform: translateY(0) rotate(-45deg); }
+
+    /* Mobile overlay menu */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: oklch(14% 0.008 55 / 0.96);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 400ms var(--ease-out);
+    }
+
+    body.menu-open .mobile-menu {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .mobile-menu-link {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: 2.25rem;
+      color: oklch(100% 0 0 / 0.85);
+      padding: 0.5rem 2rem;
+      opacity: 0;
+      transform: translateY(12px);
+      transition:
+        opacity 400ms var(--ease-out),
+        transform 400ms var(--ease-out),
+        color 250ms var(--ease-out);
+    }
+
+    body.menu-open .mobile-menu-link:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 60ms; }
+    body.menu-open .mobile-menu-link:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 120ms; }
+    body.menu-open .mobile-menu-link:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 180ms; }
+    body.menu-open .mobile-menu-link:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 240ms; }
+    body.menu-open .mobile-menu-link:nth-child(5) { opacity: 1; transform: translateY(0); transition-delay: 300ms; }
+
+    .mobile-menu-link:hover {
+      color: var(--gold);
+    }
+
+    .mobile-menu-bottom {
+      margin-top: 2rem;
+      display: flex;
+      gap: 1rem;
+      opacity: 0;
+      transition: opacity 400ms var(--ease-out) 350ms;
+    }
+
+    body.menu-open .mobile-menu-bottom {
+      opacity: 1;
+    }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    .hero {
+      min-height: 100dvh;
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(ellipse 60% 50% at 30% 50%, oklch(37% 0.12 15 / 0.15), transparent);
+      display: grid;
+      grid-template-columns: 55fr 45fr;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 8rem;
+      padding-bottom: 8rem;
+      padding-left: max(1.5rem, calc((100vw - 1280px) / 2 + 1.5rem));
+      padding-right: 3rem;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: clamp(3.5rem, 5vw, 6.5rem);
+      line-height: 1.05;
+      color: oklch(98.5% 0.007 70);
+      max-width: 56vw;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-sub {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 400;
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: oklch(72% 0.010 55);
+      max-width: 40ch;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-ctas {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .scroll-arrow {
+      margin-top: 3rem;
+    }
+
+    .scroll-arrow-inner {
+      font-size: 1.25rem;
+      color: var(--gold);
+      animation: bounce 2.4s var(--ease-out) infinite;
+      display: inline-block;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    .hero-right {
+      position: relative;
+      height: 100dvh;
+      display: flex;
+      align-items: flex-end;
+      padding-top: 2rem;
+      padding-bottom: 2rem;
+      padding-right: max(1.5rem, calc((100vw - 1280px) / 2 + 1.5rem));
+      padding-left: 0;
+    }
+
+    .hero-image-wrap {
+      width: 100%;
+      height: calc(100dvh - 4rem);
+      max-height: 900px;
+    }
+
+    .hero-image-shell {
+      background: oklch(100% 0 0 / 0.04);
+      border: 1px solid var(--border-d);
+      border-radius: 1.5rem;
+      padding: 0.375rem;
+      height: 100%;
+      clip-path: inset(0 0 100% 0 round 1.5rem);
+      transition: clip-path 1200ms var(--ease-out);
+    }
+
+    .hero-image-shell.visible {
+      clip-path: inset(0 0 0% 0 round 1.5rem);
+    }
+
+    .hero-image-core {
+      background: oklch(18% 0.008 55);
+      box-shadow: inset 0 1px 1px oklch(100% 0 0 / 0.06);
+      border-radius: calc(1.5rem - 0.375rem);
+      overflow: hidden;
+      height: 100%;
+      position: relative;
+    }
+
+    .hero-image-core img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(15%) contrast(1.05) brightness(0.9);
+    }
+
+    .hero-image-core::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: oklch(60% 0.08 55 / 0.15);
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       MARQUEE STRIP
+    ============================================================ */
+    .marquee-section {
+      background: var(--bg-dark);
+      height: 3.5rem;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      animation: marquee 30s linear infinite;
+      white-space: nowrap;
+      will-change: transform;
+    }
+
+    .marquee-item {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: oklch(68% 0.11 75 / 0.6);
+      padding: 0 1.5rem;
+      flex-shrink: 0;
+    }
+
+    @keyframes marquee {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-33.3333%); }
+    }
+
+    /* ============================================================
+       SERVICES BENTO
+    ============================================================ */
+    .services {
+      padding: 10rem 0;
+      background: var(--bg);
+    }
+
+    .services-header {
+      margin-bottom: 3.5rem;
+    }
+
+    .services-h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1rem;
+      grid-auto-flow: dense;
+    }
+
+    .bento-a {
+      grid-column: 1 / 9;
+      grid-row: 1 / 3;
+    }
+
+    .bento-b {
+      grid-column: 9 / 13;
+      grid-row: 1 / 2;
+    }
+
+    .bento-c {
+      grid-column: 9 / 13;
+      grid-row: 2 / 3;
+    }
+
+    .bento-d {
+      grid-column: 1 / 5;
+      grid-row: 3 / 4;
+    }
+
+    .bento-e {
+      grid-column: 5 / 9;
+      grid-row: 3 / 4;
+    }
+
+    .bento-f {
+      grid-column: 9 / 13;
+      grid-row: 3 / 4;
+    }
+
+    .bento-a .card-shell {
+      height: 100%;
+    }
+
+    .bento-a .card-core {
+      min-height: 480px;
+      height: 100%;
+      position: relative;
+    }
+
+    .bento-a-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(20%) contrast(1.1) brightness(0.8);
+    }
+
+    .bento-a-overlay {
+      position: absolute;
+      inset: 0;
+      background: oklch(60% 0.08 55 / 0.12);
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+
+    .bento-a-caption {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      opacity: 0.85;
+    }
+
+    .bento-b .card-shell,
+    .bento-c .card-shell,
+    .bento-d .card-shell,
+    .bento-e .card-shell,
+    .bento-f .card-shell {
+      height: 100%;
+    }
+
+    .bento-b .card-core,
+    .bento-c .card-core,
+    .bento-d .card-core {
+      height: 100%;
+    }
+
+    .bento-card-inner {
+      padding: 1.75rem;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bento-card-icon {
+      font-size: 1.5rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      line-height: 1;
+    }
+
+    .bento-card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-style: italic;
+      font-size: 1.5rem;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 0.875rem;
+    }
+
+    .bento-card-body {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 400;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .bento-e .card-core {
+      height: 100%;
+    }
+
+    .bento-e .bento-card-title {
+      color: oklch(98.5% 0.007 70);
+    }
+
+    .bento-e .bento-card-body {
+      color: oklch(100% 0 0 / 0.65);
+    }
+
+    .bento-partner-logos {
+      margin-top: 1.25rem;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+      font-size: 0.75rem;
+      color: oklch(68% 0.11 75 / 0.75);
+      letter-spacing: 0.05em;
+      border-top: 1px solid oklch(100% 0 0 / 0.1);
+      padding-top: 1rem;
+    }
+
+    .bento-f .card-core {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+      min-height: 160px;
+      height: 100%;
+    }
+
+    .bento-stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 4rem;
+      line-height: 1;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .bento-stat-label {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ============================================================
+       ABOUT SECTION
+    ============================================================ */
+    .about {
+      padding: 10rem 0;
+      background: var(--surface);
+    }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .about-left {
+      position: sticky;
+      top: calc(1.5rem + 68px);
+      align-self: start;
+    }
+
+    .about-deco-year {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: 6rem;
+      line-height: 1;
+      color: var(--border);
+      margin-bottom: 1rem;
+      user-select: none;
+    }
+
+    .about-pull-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-style: italic;
+      font-size: 1.75rem;
+      line-height: 1.3;
+      color: var(--text);
+      margin-bottom: 2.5rem;
+    }
+
+    .about-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .about-stat-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .about-stat-accent {
+      display: block;
+      width: 2px;
+      height: 1.25rem;
+      background: var(--accent);
+      border-radius: 1px;
+      flex-shrink: 0;
+    }
+
+    .about-right h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 2rem;
+    }
+
+    .about-right p {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 400;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .about-image-card {
+      margin-top: 2.5rem;
+    }
+
+    .about-image-card img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      filter: grayscale(10%) contrast(1.05) brightness(0.95);
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path 900ms var(--ease-out);
+      display: block;
+    }
+
+    .about-image-card.clip-visible img {
+      clip-path: inset(0 0 0% 0);
+    }
+
+    /* ============================================================
+       PROCESS SECTION
+    ============================================================ */
+    .process {
+      padding: 10rem 0;
+      background: var(--bg);
+    }
+
+    .process-header {
+      margin-bottom: 3.5rem;
+    }
+
+    .process-h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: clamp(2.5rem, 4vw, 3.5rem);
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    .process-accordion {
+      display: flex;
+      height: 420px;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      gap: 3px;
+      background: var(--border);
+    }
+
+    .process-panel {
+      flex-grow: 1;
+      flex-shrink: 1;
+      flex-basis: 0%;
+      min-width: 64px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--bg);
+      transition: flex-grow 600ms var(--ease-drawer);
+    }
+
+    .process-panel:first-child { border-radius: 1.5rem 0 0 1.5rem; }
+    .process-panel:last-child  { border-radius: 0 1.5rem 1.5rem 0; }
+
+    .process-panel.active {
+      flex-grow: 3.2;
+    }
+
+    .process-panel-bg {
+      position: absolute;
+      inset: 0;
+      transition: opacity 400ms var(--ease-out);
+    }
+
+    .process-panel-1 .process-panel-bg { background: oklch(37% 0.12 15 / 0.06); }
+    .process-panel-2 .process-panel-bg { background: oklch(68% 0.11 75 / 0.06); }
+    .process-panel-3 .process-panel-bg { background: var(--surface2); }
+    .process-panel-4 .process-panel-bg { background: var(--surface); }
+
+    .process-panel.active .process-panel-bg { opacity: 1; }
+
+    .process-panel-content {
+      position: relative;
+      z-index: 1;
+      padding: 2rem 1.5rem;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .process-panel-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 4.5rem;
+      line-height: 1;
+      color: var(--text);
+      opacity: 0.12;
+      position: absolute;
+      top: 1.25rem;
+      left: 1.5rem;
+      user-select: none;
+      transition: opacity 300ms var(--ease-out);
+    }
+
+    .process-panel.active .process-panel-number {
+      opacity: 0.07;
+    }
+
+    .process-panel-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(6px);
+      transition:
+        opacity 300ms var(--ease-out),
+        transform 300ms var(--ease-out);
+    }
+
+    .process-panel.active .process-panel-title {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 180ms;
+    }
+
+    .process-panel-body {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 400;
+      font-size: 0.875rem;
+      line-height: 1.65;
+      color: var(--muted);
+      opacity: 0;
+      transform: translateY(8px);
+      transition:
+        opacity 350ms var(--ease-out),
+        transform 350ms var(--ease-out);
+      max-width: 28ch;
+    }
+
+    .process-panel.active .process-panel-body {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 280ms;
+    }
+
+    .process-note {
+      margin-top: 2rem;
+      text-align: center;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 400;
+      font-style: italic;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    /* ============================================================
+       PARTNERS SECTION
+    ============================================================ */
+    .partners {
+      padding: 8rem 0;
+      background: var(--bg-dark);
+    }
+
+    .partners-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .partners-h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 2.5rem;
+      color: oklch(98.5% 0.007 70);
+      line-height: 1.2;
+    }
+
+    .partners-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .partner-card-inner {
+      padding: 2.25rem;
+    }
+
+    .partner-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-style: italic;
+      font-size: 1.75rem;
+      color: oklch(98.5% 0.007 70);
+      margin-bottom: 1rem;
+    }
+
+    .partner-body {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 400;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: oklch(100% 0 0 / 0.5);
+      margin-bottom: 1.5rem;
+    }
+
+    .partner-tag {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+      font-size: 0.75rem;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      border-top: 1px solid var(--border-d);
+      padding-top: 1rem;
+    }
+
+    /* ============================================================
+       CONTACT SECTION
+    ============================================================ */
+    .contact {
+      padding: 10rem 0;
+      background: var(--bg);
+    }
+
+    .contact-h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: clamp(2.5rem, 4vw, 3.5rem);
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 3.5rem;
+    }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 55fr 45fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-blocks {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact-block {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.875rem;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 400;
+      font-size: 0.9375rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .contact-block-icon {
+      font-size: 1rem;
+      color: var(--accent);
+      margin-top: 0.1rem;
+      flex-shrink: 0;
+      width: 1.25rem;
+      text-align: center;
+    }
+
+    .contact-block a {
+      color: var(--text);
+      transition: color 250ms var(--ease-out);
+    }
+
+    .contact-block a:hover {
+      color: var(--accent);
+    }
+
+    .hours-shell {
+      margin-bottom: 2rem;
+    }
+
+    .hours-shell .card-core {
+      padding: 1.5rem 1.75rem;
+    }
+
+    .hours-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .hours-table {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 400;
+      font-size: 0.875rem;
+      color: var(--text);
+      gap: 1rem;
+    }
+
+    .hours-day {
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .contact-cta-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .contact-map .card-core {
+      overflow: hidden;
+    }
+
+    .contact-map iframe {
+      display: block;
+      width: 100%;
+      height: 220px;
+      border: none;
+      border-radius: calc(2rem - 0.375rem);
+    }
+
+    /* ---- Contact re-layout ---- */
+    .contact-subtitle {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9375rem;
+      color: var(--muted);
+      max-width: 56ch;
+      line-height: 1.65;
+      margin-top: -2rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .contact-aside {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* ---- Form card ---- */
+    .form-card .card-core {
+      padding: 2.5rem;
+    }
+
+    .form-section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-style: italic;
+      font-size: 1.375rem;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+    }
+
+    .service-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .service-pill {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      padding: 0.45rem 1.1rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      transition: background 200ms var(--ease-out),
+                  border-color 200ms var(--ease-out),
+                  color 200ms var(--ease-out),
+                  transform 160ms var(--ease-out);
+    }
+
+    .service-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .service-pill.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: oklch(98.5% 0.007 70);
+    }
+
+    .service-pill:active {
+      transform: scale(0.97);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .form-label {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .form-input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.8125rem 1rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text);
+      width: 100%;
+      transition: border-color 200ms var(--ease-out),
+                  box-shadow 200ms var(--ease-out),
+                  background 200ms var(--ease-out);
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .form-input::placeholder {
+      color: oklch(72% 0.007 70);
+    }
+
+    .form-input:focus {
+      border-color: var(--accent);
+      background: var(--bg);
+      box-shadow: 0 0 0 3px oklch(37% 0.12 15 / 0.09);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 110px;
+      line-height: 1.6;
+    }
+
+    .form-error {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.8125rem;
+      color: oklch(45% 0.16 25);
+      margin-top: 0.75rem;
+      padding: 0.625rem 1rem;
+      background: oklch(45% 0.16 25 / 0.08);
+      border-radius: 0.375rem;
+    }
+
+    .form-actions {
+      margin-top: 1.5rem;
+    }
+
+    .form-submit-btn {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+
+    .form-success.active {
+      display: block;
+    }
+
+    .form-success-check {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      background: oklch(37% 0.12 15 / 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.25rem;
+      font-size: 1.25rem;
+      color: var(--accent);
+    }
+
+    .form-success-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-style: italic;
+      font-size: 1.5rem;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-success-sub {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* ---- Calendly card ---- */
+    .calendly-card .card-core {
+      padding: 2rem 1.75rem;
+      background: var(--bg-dark);
+      text-align: center;
+    }
+
+    .calendly-eyebrow {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      margin-bottom: 0.875rem;
+    }
+
+    .calendly-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-style: italic;
+      font-size: 1.375rem;
+      color: oklch(98.5% 0.007 70);
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
+    }
+
+    .calendly-sub {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.8125rem;
+      color: oklch(72% 0.010 55);
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+    }
+
+    .calendly-btn {
+      background: var(--gold);
+      color: oklch(14% 0.008 55);
+      width: 100%;
+      justify-content: center;
+      font-weight: 600;
+    }
+
+    .calendly-btn:hover {
+      background: oklch(74% 0.12 75);
+    }
+
+    .calendly-note {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.7rem;
+      color: oklch(52% 0.010 55);
+      margin-top: 0.75rem;
+      letter-spacing: 0.02em;
+    }
+
+    .calendly-divider {
+      border: none;
+      border-top: 1px solid oklch(100% 0 0 / 0.08);
+      margin: 1.5rem 0;
+    }
+
+    /* ---- Contact details in aside ---- */
+    .contact-details-card .card-core {
+      padding: 1.5rem 1.75rem;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .footer {
+      background: var(--bg-dark);
+      padding: 5rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-logo-wrap {
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: oklch(100% 0 0 / 0.7);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-tagline-en {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.8rem;
+      color: oklch(100% 0 0 / 0.35);
+      line-height: 1.5;
+    }
+
+    .footer-col-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 400;
+      font-size: 0.875rem;
+      color: oklch(100% 0 0 / 0.45);
+      transition: color 250ms var(--ease-out);
+    }
+
+    .footer-links a:hover {
+      color: oklch(100% 0 0 / 0.85);
+    }
+
+    .footer-contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+      list-style: none;
+    }
+
+    .footer-contact-list li {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 400;
+      font-size: 0.875rem;
+      color: oklch(100% 0 0 / 0.45);
+    }
+
+    .footer-contact-list a {
+      color: oklch(100% 0 0 / 0.45);
+      transition: color 250ms var(--ease-out);
+    }
+
+    .footer-contact-list a:hover {
+      color: oklch(100% 0 0 / 0.85);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border-d);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-bottom span {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 400;
+      font-size: 0.75rem;
+      color: oklch(100% 0 0 / 0.3);
+    }
+
+    /* ============================================================
+       RESPONSIVE — MOBILE (768px)
+    ============================================================ */
+    @media (max-width: 768px) {
+      .nav-links,
+      .nav-right {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: 100dvh;
+        align-items: flex-start;
+      }
+
+      .hero-left {
+        padding: 7rem 1.5rem 2rem 1.5rem;
+        order: 1;
+      }
+
+      .hero-h1 {
+        max-width: 100%;
+        font-size: clamp(2.75rem, 8vw, 4.5rem);
+      }
+
+      .hero-right {
+        order: 2;
+        height: auto;
+        min-height: 280px;
+        padding: 0 1.5rem 3rem 1.5rem;
+      }
+
+      .hero-image-wrap {
+        height: 65vw;
+        max-height: 400px;
+      }
+
+      .bento-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+      }
+
+      .bento-a,
+      .bento-b,
+      .bento-c,
+      .bento-d,
+      .bento-e,
+      .bento-f {
+        grid-column: 1 / 2;
+        grid-row: auto;
+      }
+
+      .bento-a .card-core {
+        min-height: 300px;
+      }
+
+      .about-inner {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .about-left {
+        position: static;
+      }
+
+      .about-deco-year {
+        font-size: 4rem;
+      }
+
+      .process-accordion {
+        flex-direction: column;
+        height: auto;
+        gap: 0.5rem;
+        background: transparent;
+      }
+
+      .process-panel {
+        flex-grow: 0 !important;
+        flex-shrink: 0 !important;
+        flex-basis: auto !important;
+        height: 180px;
+        min-width: 0 !important;
+        border-radius: 1rem !important;
+        cursor: default;
+      }
+
+      .process-panel-title {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+        transition: none !important;
+        transition-delay: 0ms !important;
+        white-space: normal;
+      }
+
+      .process-panel-body {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+        transition: none !important;
+        transition-delay: 0ms !important;
+      }
+
+      .partners-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-inner {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+      }
+
+      .services,
+      .about,
+      .process,
+      .contact {
+        padding: 5rem 0;
+      }
+
+      .partners {
+        padding: 4rem 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-ctas {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-ctas .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Menu Overlay -->
+  <nav class="mobile-menu" aria-label="Mobiilinavigaatio" id="mobileMenu">
+    <a class="mobile-menu-link" href="#etusivu" onclick="closeMobileMenu()">Etusivu</a>
+    <a class="mobile-menu-link" href="#palvelut" onclick="closeMobileMenu()">Palvelut</a>
+    <a class="mobile-menu-link" href="#tietoa" onclick="closeMobileMenu()">Tietoa</a>
+    <a class="mobile-menu-link" href="#tilaaminen" onclick="closeMobileMenu()">Tilaaminen</a>
+    <a class="mobile-menu-link" href="#yhteystiedot" onclick="closeMobileMenu()">Yhteystiedot</a>
+    <div class="mobile-menu-bottom">
+      <button class="lang-btn" id="mobileLangFi" onclick="setLang('fi')">FI</button>
+      <button class="lang-btn" id="mobileLangEn" onclick="setLang('en')">EN</button>
+    </div>
+  </nav>
+
+  <!-- Floating Pill Nav -->
+  <header class="nav" id="mainNav" role="banner">
+    <div class="nav-inner">
+      <a href="#etusivu" class="nav-logo" aria-label="Ompelimo CHARLie — etusivu">
+        <span class="logo-sub">ompelimo</span>
+        <span class="logo-main">CHARLie</span>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="#etusivu"      class="nav-link" data-section="etusivu">Etusivu</a></li>
+        <li><a href="#palvelut"     class="nav-link" data-section="palvelut">Palvelut</a></li>
+        <li><a href="#tietoa"       class="nav-link" data-section="tietoa">Tietoa</a></li>
+        <li><a href="#tilaaminen"   class="nav-link" data-section="tilaaminen">Tilaaminen</a></li>
+        <li><a href="#yhteystiedot" class="nav-link" data-section="yhteystiedot">Yhteystiedot</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <div class="lang-toggle" role="group" aria-label="Kielen valinta">
+          <button class="lang-btn active" id="langFi" onclick="setLang('fi')" aria-pressed="true">FI</button>
+          <button class="lang-btn"        id="langEn" onclick="setLang('en')" aria-pressed="false">EN</button>
+        </div>
+        <div class="nav-divider" aria-hidden="true"></div>
+        <a href="#yhteystiedot" class="btn btn-nav">Ota yhteyttä</a>
+      </div>
+
+      <button
+        class="hamburger"
+        id="hamburgerBtn"
+        aria-expanded="false"
+        aria-label="Avaa navigaatio"
+        onclick="toggleMobileMenu()"
+      >
+        <span class="hamburger-bar" aria-hidden="true"></span>
+        <span class="hamburger-bar" aria-hidden="true"></span>
+        <span class="hamburger-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section id="etusivu" class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow reveal reveal-d1">Turku · Suomi</p>
+
+      <h1 class="hero-h1 reveal reveal-d2">
+        <span class="fi">Puku, joka kantaa kilpailussa.</span>
+        <span class="en">Made for the ice. Made for you.</span>
+      </h1>
+
+      <p class="hero-sub reveal reveal-d3">
+        <span class="fi">Ompelimo CHARLie valmistaa kilpa-asuja taitoluistelijoille ja voimistelijoille sekä mittatilausvaatteita — käsin, sydämellä ja yli 20 vuoden kokemuksella.</span>
+        <span class="en">A one-woman tailoring studio in Turku crafting competition costumes for skaters and gymnasts since 2005.</span>
+      </p>
+
+      <div class="hero-ctas reveal reveal-d4">
+        <a href="#yhteystiedot" class="btn btn-primary">
+          <span class="fi">Ota yhteyttä</span>
+          <span class="en">Get in touch</span>
+          <span class="btn-icon" aria-hidden="true">→</span>
+        </a>
+        <a href="#palvelut" class="btn btn-ghost">
+          <span class="fi">Palvelut ↓</span>
+          <span class="en">Services ↓</span>
+        </a>
+      </div>
+
+      <div class="scroll-arrow reveal reveal-d5">
+        <span class="scroll-arrow-inner" aria-hidden="true">↓</span>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-image-wrap">
+        <div class="hero-image-shell" id="heroImageShell">
+          <div class="hero-image-core">
+            <img
+              src="https://images.unsplash.com/photo-1509362803586-12d1a67df239?w=900&q=85&auto=format&fit=crop"
+              alt="Taitoluistelija esityksessä — kilpapuku työn näyttämönä"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MARQUEE STRIP
+  ============================================================ -->
+  <div class="marquee-section" aria-hidden="true" role="presentation">
+    <div class="marquee-track">
+      <span class="marquee-item">KILPAPUVUT · MITTATILAUSVAATTEET · TAITOLUISTELU · VOIMISTELU · KORJAUSOMPELU · ALIHANKINTA · TURKU · KÄSINTEHTY · SINCE 2005 ·&nbsp;</span>
+      <span class="marquee-item">KILPAPUVUT · MITTATILAUSVAATTEET · TAITOLUISTELU · VOIMISTELU · KORJAUSOMPELU · ALIHANKINTA · TURKU · KÄSINTEHTY · SINCE 2005 ·&nbsp;</span>
+      <span class="marquee-item">KILPAPUVUT · MITTATILAUSVAATTEET · TAITOLUISTELU · VOIMISTELU · KORJAUSOMPELU · ALIHANKINTA · TURKU · KÄSINTEHTY · SINCE 2005 ·&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SERVICES BENTO
+  ============================================================ -->
+  <section id="palvelut" class="services">
+    <div class="container">
+
+      <div class="services-header reveal">
+        <p class="section-label">
+          <span class="fi">Palvelut</span>
+          <span class="en">Services</span>
+        </p>
+        <h2 class="services-h2">
+          <span class="fi">Mitä teen</span>
+          <span class="en">What I Do</span>
+        </h2>
+      </div>
+
+      <div class="bento-grid">
+
+        <!-- Card A: Large image col 1-8 row 1-2 -->
+        <div class="bento-a reveal reveal-d1">
+          <div class="card-shell dark">
+            <div class="card-core">
+              <img
+                class="bento-a-img"
+                src="https://images.unsplash.com/photo-1457972657980-4c9fddebec8d?w=1200&q=85&auto=format&fit=crop"
+                alt="Ompelija kiinnittää neuloja punaisen verkon kanssa — kilpapuvun valmistus"
+                loading="lazy"
+              />
+              <div class="bento-a-overlay" aria-hidden="true"></div>
+              <span class="bento-a-caption">20+ vuotta · Turku</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card B: Kilpapuvut col 9-12 row 1 -->
+        <div class="bento-b reveal reveal-d2">
+          <div class="card-shell">
+            <div class="card-core">
+              <div class="bento-card-inner">
+                <span class="bento-card-icon" aria-hidden="true">✦</span>
+                <h3 class="bento-card-title">
+                  <span class="fi">Kilpapuvut</span>
+                  <span class="en">Competition Costumes</span>
+                </h3>
+                <p class="bento-card-body">
+                  <span class="fi">Luistelupuku tai voimistelupuku on enemmän kuin asu — se on osa suoritusta. Yksilöille, joukkueille ja synkronoidun luistelun ryhmille.</span>
+                  <span class="en">A skating or gymnastics costume is part of the performance. Made to measure for individuals and teams.</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card C: Mittatilaus col 9-12 row 2 -->
+        <div class="bento-c reveal reveal-d3">
+          <div class="card-shell">
+            <div class="card-core">
+              <div class="bento-card-inner">
+                <span class="bento-card-icon" aria-hidden="true">◈</span>
+                <h3 class="bento-card-title">
+                  <span class="fi">Mittatilausvaatteet</span>
+                  <span class="en">Made-to-Measure</span>
+                </h3>
+                <p class="bento-card-body">
+                  <span class="fi">Valmistaan arkivaatteita, juhla-asuja ja muita toiveidesi mukaisia vaatteita sinun mitoillesi, sinun tyyliisi.</span>
+                  <span class="en">From everyday pieces to occasion wear, cut and sewn to your exact measurements.</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card D: Korjausompelu col 1-4 row 3 -->
+        <div class="bento-d reveal reveal-d2">
+          <div class="card-shell">
+            <div class="card-core">
+              <div class="bento-card-inner">
+                <span class="bento-card-icon" aria-hidden="true">✂</span>
+                <h3 class="bento-card-title">
+                  <span class="fi">Korjausompelu</span>
+                  <span class="en">Repairs</span>
+                </h3>
+                <p class="bento-card-body">
+                  <span class="fi">Vetoketjuvaihdot, pituusmuutokset, kaventamiset. Hyvä vaate kannattaa korjata.</span>
+                  <span class="en">Zipper replacements, hemming, alterations. Good clothes deserve a second life.</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card E: Alihankinta col 5-8 row 3 (burgundy accent) -->
+        <div class="bento-e reveal reveal-d3">
+          <div class="card-shell accent-card">
+            <div class="card-core">
+              <div class="bento-card-inner">
+                <h3 class="bento-card-title">
+                  <span class="fi">Alihankinta</span>
+                  <span class="en">B2B Subcontracting</span>
+                </h3>
+                <p class="bento-card-body">
+                  <span class="fi">Teen ompelutyötä yritysten alihankkijana. Piensarjat, prototyypit, erityisosaamista vaativat tilaukset.</span>
+                  <span class="en">Subcontracting for businesses. Small runs, prototypes, specialist work.</span>
+                </p>
+                <div class="bento-partner-logos">Pinkkiheidi · Liinalapsi</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card F: Stat col 9-12 row 3 -->
+        <div class="bento-f reveal reveal-d4">
+          <div class="card-shell">
+            <div class="card-core">
+              <div class="bento-stat-number">20+</div>
+              <div class="bento-stat-label">
+                <span class="fi">Vuotta kokemusta</span>
+                <span class="en">Years of experience</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ABOUT SECTION
+  ============================================================ -->
+  <section id="tietoa" class="about">
+    <div class="container">
+      <div class="about-inner">
+
+        <div class="about-left">
+          <p class="section-label reveal">
+            <span class="fi">Tietoa</span>
+            <span class="en">About</span>
+          </p>
+          <div class="about-deco-year reveal reveal-d1" aria-hidden="true">2005</div>
+          <p class="about-pull-quote reveal reveal-d2">Käsintehty. Sydämellä tehty.</p>
+          <div class="about-stats reveal reveal-d3">
+            <div class="about-stat-item">
+              <span class="about-stat-accent" aria-hidden="true"></span>
+              <span>2005 — Ensimmäinen kilpapuku</span>
+            </div>
+            <div class="about-stat-item">
+              <span class="about-stat-accent" aria-hidden="true"></span>
+              <span>2008 — Ompelimo perustettu</span>
+            </div>
+            <div class="about-stat-item">
+              <span class="about-stat-accent" aria-hidden="true"></span>
+              <span>20+ — Vuotta kokemusta</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-right">
+          <h2 class="reveal">
+            <span class="fi">Yli 20 vuotta käsityötä</span>
+            <span class="en">20+ years of craft</span>
+          </h2>
+
+          <p class="reveal reveal-d1">
+            <span class="fi">Ompelimo CHARLie on turkulainen yhden naisen ompelimo, jonka takana on aito rakkaus taitoluisteluun. Olen valmistanut kilpa-asuja vuodesta 2005 ja perustanut ompelimoni vuonna 2008. Se, mikä alkoi intohimosta lajia kohtaan, on kasvanut ammattimaiseksi käsityöläisyydeksi.</span>
+            <span class="en">Ompelimo CHARLie is a one-woman tailoring studio in Turku built on a genuine love of figure skating. I've been making competition costumes since 2005 and running the studio since 2008.</span>
+          </p>
+
+          <p class="reveal reveal-d2">
+            <span class="fi">Sydäntäni lähellä on ajatus siitä, että jokainen lapsi, nuori ja aikuinen ansaitsee voida osallistua urheiluun ilman, että puku muodostuu esteeksi. Joukkuepuvut, yksittäisten urheilijoiden asut, voimisteluasut — suunnittelen ja valmistan ne alusta loppuun.</span>
+            <span class="en">It matters to me that every child, young person, and adult can participate in sport. Team uniforms, individual competition wear, gymnastics leotards — all made from first measurement to final stitch.</span>
+          </p>
+
+          <p class="reveal reveal-d3">
+            <span class="fi">Kaikki työ kulkee saman käsiparin kautta: tarkkuudella, kiireettömyydellä ja ylpeydellä siitä mitä teen.</span>
+            <span class="en">Everything passes through the same hands: with care, without shortcuts, and with quiet pride in the work.</span>
+          </p>
+
+          <div class="about-image-card card-shell reveal reveal-d4" id="aboutImageCard">
+            <div class="card-core">
+              <img
+                src="https://images.unsplash.com/photo-1560796952-f1c9b838544c?w=700&q=85&auto=format&fit=crop"
+                alt="Ompelukoneenpää lähikuvassa — tarkkaa käsityötä"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PROCESS SECTION
+  ============================================================ -->
+  <section id="tilaaminen" class="process">
+    <div class="container">
+
+      <div class="process-header reveal">
+        <p class="section-label">
+          <span class="fi">Tilaaminen</span>
+          <span class="en">How to Order</span>
+        </p>
+        <h2 class="process-h2">
+          <span class="fi">Näin tilaus etenee</span>
+          <span class="en">How to Order</span>
+        </h2>
+      </div>
+
+      <div class="process-accordion reveal reveal-d1" id="processAccordion" role="list">
+
+        <div
+          class="process-panel process-panel-1 active"
+          role="listitem"
+          tabindex="0"
+          aria-label="Vaihe 1: Yhteydenotto"
+          onclick="togglePanel(this)"
+          onkeydown="handlePanelKey(event, this)"
+        >
+          <div class="process-panel-bg" aria-hidden="true"></div>
+          <div class="process-panel-content">
+            <span class="process-panel-number" aria-hidden="true">01</span>
+            <h3 class="process-panel-title">
+              <span class="fi">Yhteydenotto</span>
+              <span class="en">Get in touch</span>
+            </h3>
+            <p class="process-panel-body">
+              <span class="fi">Ota yhteyttä puhelimitse, sähköpostilla tai Facebookin kautta. Sovitaan tapaaminen tai jatketaan etänä.</span>
+              <span class="en">Reach out by phone, email, or Facebook. We'll arrange a consultation in person or remotely.</span>
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="process-panel process-panel-2"
+          role="listitem"
+          tabindex="0"
+          aria-label="Vaihe 2: Mittaus"
+          onclick="togglePanel(this)"
+          onkeydown="handlePanelKey(event, this)"
+        >
+          <div class="process-panel-bg" aria-hidden="true"></div>
+          <div class="process-panel-content">
+            <span class="process-panel-number" aria-hidden="true">02</span>
+            <h3 class="process-panel-title">
+              <span class="fi">Mittaus</span>
+              <span class="en">Measurements</span>
+            </h3>
+            <p class="process-panel-body">
+              <span class="fi">Mitat voidaan ottaa ompelimolla tai etänä FaceTimella, sähköpostitse tai postitse. Opastaan mittaamisessa.</span>
+              <span class="en">In studio or remotely via FaceTime, email, or post. I'll guide you through it.</span>
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="process-panel process-panel-3"
+          role="listitem"
+          tabindex="0"
+          aria-label="Vaihe 3: Sovitus"
+          onclick="togglePanel(this)"
+          onkeydown="handlePanelKey(event, this)"
+        >
+          <div class="process-panel-bg" aria-hidden="true"></div>
+          <div class="process-panel-content">
+            <span class="process-panel-number" aria-hidden="true">03</span>
+            <h3 class="process-panel-title">
+              <span class="fi">Sovitus</span>
+              <span class="en">Fitting</span>
+            </h3>
+            <p class="process-panel-body">
+              <span class="fi">Sovituksessa näet, miten puku istuu. Teemme tarvittavat muutokset — sovituksia voi olla useampia.</span>
+              <span class="en">See how the garment sits and we make adjustments. Multiple fittings if needed.</span>
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="process-panel process-panel-4"
+          role="listitem"
+          tabindex="0"
+          aria-label="Vaihe 4: Nouto"
+          onclick="togglePanel(this)"
+          onkeydown="handlePanelKey(event, this)"
+        >
+          <div class="process-panel-bg" aria-hidden="true"></div>
+          <div class="process-panel-content">
+            <span class="process-panel-number" aria-hidden="true">04</span>
+            <h3 class="process-panel-title">
+              <span class="fi">Nouto</span>
+              <span class="en">Pickup</span>
+            </h3>
+            <p class="process-panel-body">
+              <span class="fi">Valmiin työn voi noutaa ompelimolta tai se toimitetaan postitse. Maksu käteisellä tai tilisiirrolla.</span>
+              <span class="en">Collect from the studio or shipped by post. Cash or bank transfer.</span>
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="process-note reveal">
+        <span class="fi">Joukkuetilaukset ovat tervetulleita — ota yhteyttä hyvissä ajoin ennen kilpailukautta.</span>
+        <span class="en">Team orders are welcome — get in touch well ahead of competition season.</span>
+      </p>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PARTNERS SECTION
+  ============================================================ -->
+  <section id="kumppanit" class="partners">
+    <div class="container">
+
+      <div class="partners-header reveal">
+        <p class="section-label gold">
+          <span class="fi">Yhteistyökumppanit</span>
+          <span class="en">Partners</span>
+        </p>
+        <h2 class="partners-h2">
+          <span class="fi">Luotetut kumppanit</span>
+          <span class="en">Trusted partners</span>
+        </h2>
+      </div>
+
+      <div class="partners-grid">
+
+        <div class="reveal reveal-d1">
+          <div class="card-shell dark">
+            <div class="card-core">
+              <div class="partner-card-inner">
+                <p class="partner-brand">Pinkkiheidi</p>
+                <p class="partner-body">
+                  <span class="fi">Pinkkiheidi on suomalainen luistelupukumerkki. Ompelimo CHARLie toimii valmistusyhteistyökumppanina vuodesta 2018.</span>
+                  <span class="en">Pinkkiheidi is a Finnish skating costume brand. Ompelimo CHARLie handles the making since 2018.</span>
+                </p>
+                <p class="partner-tag">
+                  <span class="fi">Yhteistyö alkanut 2018</span>
+                  <span class="en">Partnership since 2018</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal reveal-d2">
+          <div class="card-shell dark">
+            <div class="card-core">
+              <div class="partner-card-inner">
+                <p class="partner-brand">Liinalapsi · Wompat</p>
+                <p class="partner-body">
+                  <span class="fi">Valmistamme alihankintaompeluna Liinalapsi Oy:n Wompat-vauvankantorepuja — tuotteita, joissa laatu on lapselle kirjaimellisesti tärkeää.</span>
+                  <span class="en">We make Liinalapsi Oy's Wompat baby carriers as a subcontractor — products where quality is, quite literally, vital.</span>
+                </p>
+                <p class="partner-tag">Handmade in Finland</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACT / BOOKING SECTION
+  ============================================================ -->
+  <section id="yhteystiedot" class="contact">
+    <div class="container">
+
+      <p class="section-label reveal">
+        <span class="fi">Varaa aika · Yhteystiedot</span>
+        <span class="en">Book · Contact</span>
+      </p>
+
+      <h2 class="contact-h2 reveal">
+        <span class="fi">Kerrotaan lisää ja varataan aika</span>
+        <span class="en">Tell us about your project</span>
+      </h2>
+
+      <p class="contact-subtitle reveal">
+        <span class="fi">Täytä lomake tai varaa maksuton 20&nbsp;min Zoom-puhelu suoraan kalenterista.</span>
+        <span class="en">Fill in the form or book a free 20-min Zoom call directly from the calendar.</span>
+      </p>
+
+      <div class="contact-grid">
+
+        <!-- ── FORM COLUMN ──────────────────────────────────── -->
+        <div class="form-card card-shell reveal reveal-d1">
+          <div class="card-core form-card-core">
+
+            <h3 class="form-section-title">
+              <span class="fi">Lähetä tiedustelu</span>
+              <span class="en">Send an enquiry</span>
+            </h3>
+
+            <!-- Service selector -->
+            <div class="form-group">
+              <span class="form-label">
+                <span class="fi">Mitä palvelua tarvitset?</span>
+                <span class="en">What service do you need?</span>
+              </span>
+              <div class="service-pills" role="group" aria-label="Palvelun valinta">
+                <button type="button" class="service-pill" data-value="Kilpapuvut">
+                  <span class="fi">Kilpapuvut</span>
+                  <span class="en">Competition Costumes</span>
+                </button>
+                <button type="button" class="service-pill" data-value="Mittatilausvaatteet">
+                  <span class="fi">Mittatilausvaatteet</span>
+                  <span class="en">Made-to-Measure</span>
+                </button>
+                <button type="button" class="service-pill" data-value="Korjausompelu">
+                  <span class="fi">Korjausompelu</span>
+                  <span class="en">Repairs</span>
+                </button>
+                <button type="button" class="service-pill" data-value="Alihankinta">
+                  <span class="fi">Alihankinta</span>
+                  <span class="en">Subcontracting</span>
+                </button>
+                <button type="button" class="service-pill" data-value="Muu">
+                  <span class="fi">Muu</span>
+                  <span class="en">Other</span>
+                </button>
+              </div>
+            </div>
+
+            <form id="bookingForm" novalidate>
+              <input type="hidden" id="selectedService" value="">
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="fname">
+                    <span class="fi">Nimi *</span>
+                    <span class="en">Name *</span>
+                  </label>
+                  <input
+                    type="text" id="fname" name="name"
+                    class="form-input" required autocomplete="name"
+                    placeholder="Etunimi Sukunimi">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="femail">
+                    <span class="fi">Sähköposti *</span>
+                    <span class="en">Email *</span>
+                  </label>
+                  <input
+                    type="email" id="femail" name="email"
+                    class="form-input" required autocomplete="email"
+                    placeholder="sinä@esimerkki.fi">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="fphone">
+                  <span class="fi">Puhelin</span>
+                  <span class="en">Phone</span>
+                </label>
+                <input
+                  type="tel" id="fphone" name="phone"
+                  class="form-input" autocomplete="tel"
+                  placeholder="+358 40 123 4567">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="fmessage">
+                  <span class="fi">Lisätietoja</span>
+                  <span class="en">Additional info</span>
+                </label>
+                <textarea
+                  id="fmessage" name="message"
+                  class="form-input form-textarea" rows="4"
+                  placeholder="Kerro lyhyesti projektista, aikataulutoiveista tai muusta oleellisesta..."></textarea>
+              </div>
+
+              <div class="form-error" id="formError" aria-live="polite" style="display:none;">
+                <span class="fi">Täytä nimi ja sähköposti ennen lähetystä.</span>
+                <span class="en">Please fill in your name and email.</span>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary form-submit-btn">
+                  <span class="fi">Lähetä tiedustelu</span>
+                  <span class="en">Send enquiry</span>
+                  <span class="btn-icon" aria-hidden="true">→</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Success state (hidden until submit) -->
+            <div class="form-success" id="formSuccess" aria-live="polite">
+              <div class="form-success-check" aria-hidden="true">✓</div>
+              <p class="form-success-title fi">Kiitos! Viestisi on lähetetty.</p>
+              <p class="form-success-title en">Thank you! Your message has been sent.</p>
+              <p class="form-success-sub fi">Sähköpostisi aukeaa valmiiksi täytettynä. Palaan sinulle pian.</p>
+              <p class="form-success-sub en">Your email client will open pre-filled. I'll be in touch soon.</p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ── RIGHT ASIDE ──────────────────────────────────── -->
+        <div class="contact-aside">
+
+          <!-- Calendly booking card -->
+          <div class="calendly-card card-shell reveal reveal-d2">
+            <div class="card-core calendly-core">
+              <p class="calendly-eyebrow">Zoom · Calendly</p>
+              <h3 class="calendly-title">
+                <span class="fi">Varaa maksuton konsultaatiopuhelu</span>
+                <span class="en">Book a free consultation call</span>
+              </h3>
+              <p class="calendly-sub">
+                <span class="fi">20 min &middot; Zoom &middot; Maksuton<br>Käydään projektisi läpi yhdessä ennen tilausta.</span>
+                <span class="en">20 min &middot; Zoom &middot; Free<br>Let's go through your project together before you commit.</span>
+              </p>
+              <a
+                href="https://calendly.com/ompelimocharlie/zoom"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn calendly-btn">
+                <span class="fi">Varaa aika kalenterista</span>
+                <span class="en">Pick a time</span>
+                <span class="btn-icon" aria-hidden="true">↗</span>
+              </a>
+              <p class="calendly-note">
+                <span class="fi">Avautuu Calendly-kalenteriin uuteen välilehteen</span>
+                <span class="en">Opens Calendly in a new tab</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Contact details -->
+          <div class="contact-details-card card-shell reveal reveal-d3">
+            <div class="card-core">
+              <div class="contact-blocks">
+                <div class="contact-block">
+                  <span class="contact-block-icon" aria-hidden="true">◎</span>
+                  <span>Puutarhakatu 38, 20100 Turku</span>
+                </div>
+                <div class="contact-block">
+                  <span class="contact-block-icon" aria-hidden="true">◌</span>
+                  <a href="tel:+358443330824">044 333 0824</a>
+                </div>
+                <div class="contact-block">
+                  <span class="contact-block-icon" aria-hidden="true">◌</span>
+                  <a href="mailto:ompelimocharlie@gmail.com">ompelimocharlie@gmail.com</a>
+                </div>
+                <div class="contact-block">
+                  <span class="contact-block-icon" aria-hidden="true">⊕</span>
+                  <a href="https://facebook.com/ompelimocharlie" target="_blank" rel="noopener noreferrer">facebook.com/ompelimocharlie</a>
+                </div>
+              </div>
+              <hr class="calendly-divider">
+              <div class="hours-table">
+                <div class="hours-row">
+                  <span class="hours-day">Ma–To</span>
+                  <span>10:00–16:00</span>
+                </div>
+                <div class="hours-row">
+                  <span class="hours-day">
+                    <span class="fi">Pe–Su</span>
+                    <span class="en">Fri–Sun</span>
+                  </span>
+                  <span>
+                    <span class="fi">Sopimuksen mukaan</span>
+                    <span class="en">By appointment</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Map -->
+          <div class="contact-map reveal reveal-d4">
+            <div class="card-shell">
+              <div class="card-core">
+                <iframe
+                  title="Ompelimo CHARLie sijainti kartalla"
+                  src="https://www.openstreetmap.org/export/embed.html?bbox=22.2390%2C60.4445%2C22.2470%2C60.4480&layer=mapnik&marker=60.446184%2C22.2428203"
+                  width="100%" height="220"
+                  style="border:none; border-radius:calc(2rem - 0.375rem); display:block;"
+                  loading="lazy">
+                </iframe>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div>
+          <div class="footer-logo-wrap">
+            <span class="logo-sub">ompelimo</span>
+            <br />
+            <span class="logo-main">CHARLie</span>
+          </div>
+          <p class="footer-tagline">Käsintehty. Sydämellä tehty.</p>
+          <p class="footer-tagline-en">Handmade in Turku, Finland. Competition costumes and made-to-measure garments since 2005.</p>
+        </div>
+
+        <div>
+          <p class="footer-col-title">
+            <span class="fi">Sivut</span>
+            <span class="en">Pages</span>
+          </p>
+          <ul class="footer-links" role="list">
+            <li><a href="#etusivu">
+              <span class="fi">Etusivu</span>
+              <span class="en">Home</span>
+            </a></li>
+            <li><a href="#palvelut">
+              <span class="fi">Palvelut</span>
+              <span class="en">Services</span>
+            </a></li>
+            <li><a href="#tietoa">
+              <span class="fi">Tietoa</span>
+              <span class="en">About</span>
+            </a></li>
+            <li><a href="#tilaaminen">
+              <span class="fi">Tilaaminen</span>
+              <span class="en">How to Order</span>
+            </a></li>
+            <li><a href="#yhteystiedot">
+              <span class="fi">Yhteystiedot</span>
+              <span class="en">Contact</span>
+            </a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">
+            <span class="fi">Yhteystiedot</span>
+            <span class="en">Contact</span>
+          </p>
+          <ul class="footer-contact-list" role="list">
+            <li><a href="tel:+358443330824">044 333 0824</a></li>
+            <li><a href="mailto:ompelimocharlie@gmail.com">ompelimocharlie@gmail.com</a></li>
+            <li><a href="https://facebook.com/ompelimocharlie" target="_blank" rel="noopener noreferrer">facebook.com/ompelimocharlie</a></li>
+            <li><span>Puutarhakatu 38, 20100 Turku</span></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2025 Ompelimo CHARLie</span>
+        <span>Turku, Finland</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    /* ----------------------------------------------------------
+       LANGUAGE TOGGLE
+    ---------------------------------------------------------- */
+    function setLang(lang) {
+      document.documentElement.setAttribute('data-lang', lang);
+      document.documentElement.setAttribute('lang', lang);
+
+      var langFi       = document.getElementById('langFi');
+      var langEn       = document.getElementById('langEn');
+      var mobileLangFi = document.getElementById('mobileLangFi');
+      var mobileLangEn = document.getElementById('mobileLangEn');
+
+      if (lang === 'fi') {
+        if (langFi)       { langFi.classList.add('active');    langFi.setAttribute('aria-pressed', 'true'); }
+        if (langEn)       { langEn.classList.remove('active'); langEn.setAttribute('aria-pressed', 'false'); }
+        if (mobileLangFi) { mobileLangFi.classList.add('active'); }
+        if (mobileLangEn) { mobileLangEn.classList.remove('active'); }
+      } else {
+        if (langEn)       { langEn.classList.add('active');    langEn.setAttribute('aria-pressed', 'true'); }
+        if (langFi)       { langFi.classList.remove('active'); langFi.setAttribute('aria-pressed', 'false'); }
+        if (mobileLangEn) { mobileLangEn.classList.add('active'); }
+        if (mobileLangFi) { mobileLangFi.classList.remove('active'); }
+      }
+    }
+
+    /* ----------------------------------------------------------
+       MOBILE MENU
+    ---------------------------------------------------------- */
+    function toggleMobileMenu() {
+      var body  = document.body;
+      var btn   = document.getElementById('hamburgerBtn');
+      var isOpen = body.classList.contains('menu-open');
+
+      body.classList.toggle('menu-open');
+      btn.setAttribute('aria-expanded', String(!isOpen));
+      btn.setAttribute('aria-label', isOpen ? 'Avaa navigaatio' : 'Sulje navigaatio');
+    }
+
+    function closeMobileMenu() {
+      document.body.classList.remove('menu-open');
+      var btn = document.getElementById('hamburgerBtn');
+      if (btn) {
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-label', 'Avaa navigaatio');
+      }
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && document.body.classList.contains('menu-open')) {
+        closeMobileMenu();
+      }
+    });
+
+    /* ----------------------------------------------------------
+       NAV: SCROLL CLASS
+    ---------------------------------------------------------- */
+    (function() {
+      var nav     = document.getElementById('mainNav');
+      var ticking = false;
+
+      document.addEventListener('scroll', function() {
+        if (!ticking) {
+          requestAnimationFrame(function() {
+            if (window.scrollY > 80) {
+              nav.classList.add('scrolled');
+            } else {
+              nav.classList.remove('scrolled');
+            }
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
+    }());
+
+    /* ----------------------------------------------------------
+       NAV: ACTIVE SECTION HIGHLIGHT
+    ---------------------------------------------------------- */
+    (function() {
+      var sections = document.querySelectorAll('section[id]');
+      var navLinks = document.querySelectorAll('.nav-link');
+
+      var sectionObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            var id = entry.target.getAttribute('id');
+            navLinks.forEach(function(link) {
+              link.classList.remove('active');
+              if (link.getAttribute('data-section') === id) {
+                link.classList.add('active');
+              }
+            });
+          }
+        });
+      }, {
+        rootMargin: '-20% 0px -60% 0px',
+        threshold: 0
+      });
+
+      sections.forEach(function(section) {
+        sectionObserver.observe(section);
+      });
+    }());
+
+    /* ----------------------------------------------------------
+       SMOOTH ANCHOR SCROLL WITH NAV OFFSET
+    ---------------------------------------------------------- */
+    (function() {
+      document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+        anchor.addEventListener('click', function(e) {
+          var href = this.getAttribute('href');
+          if (!href || href === '#') return;
+          var target = document.querySelector(href);
+          if (!target) return;
+          e.preventDefault();
+          var navHeight  = 80;
+          var targetTop  = target.getBoundingClientRect().top + window.scrollY - navHeight;
+          window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        });
+      });
+    }());
+
+    /* ----------------------------------------------------------
+       SCROLL REVEAL: IntersectionObserver
+    ---------------------------------------------------------- */
+    (function() {
+      var revealEls = document.querySelectorAll('.reveal');
+
+      var revealObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -60px 0px'
+      });
+
+      revealEls.forEach(function(el) {
+        revealObserver.observe(el);
+      });
+    }());
+
+    /* ----------------------------------------------------------
+       HERO IMAGE CLIP-PATH REVEAL (on load)
+    ---------------------------------------------------------- */
+    (function() {
+      var shell = document.getElementById('heroImageShell');
+      if (!shell) return;
+      requestAnimationFrame(function() {
+        requestAnimationFrame(function() {
+          shell.classList.add('visible');
+        });
+      });
+    }());
+
+    /* ----------------------------------------------------------
+       ABOUT IMAGE CLIP-PATH REVEAL
+    ---------------------------------------------------------- */
+    (function() {
+      var card = document.getElementById('aboutImageCard');
+      if (!card) return;
+
+      var clipObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            card.classList.add('clip-visible');
+            clipObserver.unobserve(card);
+          }
+        });
+      }, {
+        threshold: 0.15,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      clipObserver.observe(card);
+    }());
+
+    /* ----------------------------------------------------------
+       HERO ELEMENTS: IMMEDIATE REVEAL (already in viewport)
+    ---------------------------------------------------------- */
+    (function() {
+      var heroRevealEls = document.querySelectorAll('.hero .reveal');
+      var delay = 0;
+      heroRevealEls.forEach(function(el) {
+        (function(element, d) {
+          setTimeout(function() {
+            element.classList.add('visible');
+          }, d);
+        }(el, delay));
+        delay += 120;
+      });
+    }());
+
+    /* ----------------------------------------------------------
+       PROCESS HORIZONTAL ACCORDION
+    ---------------------------------------------------------- */
+    function togglePanel(clickedPanel) {
+      if (window.innerWidth <= 768) return;
+      var allPanels = document.querySelectorAll('.process-panel');
+      allPanels.forEach(function(panel) {
+        panel.classList.remove('active');
+      });
+      clickedPanel.classList.add('active');
+    }
+
+    function handlePanelKey(event, panel) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        togglePanel(panel);
+      }
+    }
+
+    /* ----------------------------------------------------------
+       SERVICE PILL SELECTION
+    ---------------------------------------------------------- */
+    (function () {
+      var pills = document.querySelectorAll('.service-pill');
+      var hiddenInput = document.getElementById('selectedService');
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          pills.forEach(function (p) { p.classList.remove('selected'); });
+          pill.classList.add('selected');
+          if (hiddenInput) hiddenInput.value = pill.getAttribute('data-value') || '';
+        });
+      });
+    }());
+
+    /* ----------------------------------------------------------
+       BOOKING FORM → MAILTO
+    ---------------------------------------------------------- */
+    (function () {
+      var form      = document.getElementById('bookingForm');
+      var success   = document.getElementById('formSuccess');
+      var errorBox  = document.getElementById('formError');
+
+      if (!form) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        var name    = (document.getElementById('fname').value   || '').trim();
+        var email   = (document.getElementById('femail').value  || '').trim();
+        var phone   = (document.getElementById('fphone').value  || '').trim();
+        var message = (document.getElementById('fmessage').value|| '').trim();
+        var service = (document.getElementById('selectedService').value || '');
+
+        if (!name || !email) {
+          errorBox.style.display = 'block';
+          errorBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          return;
+        }
+        errorBox.style.display = 'none';
+
+        var subject = 'Tiedustelu: ' + (service || 'Yleinen');
+        var body    = 'Palvelu: '    + (service || '–')  + '\n'
+                    + 'Nimi: '       + name               + '\n'
+                    + 'Sähköposti: ' + email              + '\n'
+                    + (phone   ? 'Puhelin: '   + phone   + '\n' : '')
+                    + (message ? '\nViesti:\n'  + message + '\n' : '');
+
+        window.location.href =
+          'mailto:ompelimocharlie@gmail.com'
+          + '?subject=' + encodeURIComponent(subject)
+          + '&body='    + encodeURIComponent(body);
+
+        setTimeout(function () {
+          form.style.display      = 'none';
+          success.classList.add('active');
+          success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 400);
+      });
+    }());
+  </script>
+
+</body>
+</html>
